@@ -1,0 +1,1269 @@
+<!DOCTYPE html> 
+
+<html lang="th"> 
+
+<head> 
+
+    <meta charset="UTF-8"> 
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+
+    <title>GAMEPLAY MARKET - STORE PLATFORM</title> 
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"> 
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Kanit:wght@300;400;700&display=swap" rel="stylesheet"> 
+
+    <style> 
+
+        /* ================= CSS STYLES ================= */ 
+
+        :root { 
+
+            --bg-color: #0b0e14; 
+
+            --panel-bg: #151a23; 
+
+            --card-bg: #1e2430; 
+
+            --text-main: #ffffff; 
+
+            --text-muted: #9ca3af; 
+
+            --accent-blue: #00f2fe; 
+
+            --accent-purple: #8b5cf6; 
+
+            --price-green: #10b981; 
+
+            --star-gold: #fbbf24; 
+
+            --glow-shadow: 0 0 15px rgba(0, 242, 254, 0.4); 
+
+        } 
+
+ 
+
+        body { margin: 0; font-family: 'Kanit', sans-serif; background-color: var(--bg-color); color: var(--text-main); overflow-x: hidden; } 
+
+ 
+
+        /* ================= LANDING PAGE ================= */ 
+
+        #landing-page { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1600861194942-f883de0dfe96?q=80&w=2069&auto=format&fit=crop') center/cover no-repeat; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 9999; transition: opacity 0.5s ease; } 
+
+        .landing-content { text-align: center; animation: fadeIn 1s ease-out; } 
+
+        .landing-sub { font-family: 'Orbitron', sans-serif; font-size: 20px; letter-spacing: 5px; color: #fff; margin-bottom: 10px; text-transform: uppercase; } 
+
+        .landing-title { font-family: 'Orbitron', sans-serif; font-size: 80px; font-weight: 900; margin: 0 0 40px 0; color: #fff; text-shadow: 0 0 20px rgba(255, 255, 255, 0.5), 0 0 40px rgba(0, 242, 254, 0.5); line-height: 1.1; } 
+
+        .btn-enter { background-color: #4a1c1c; border: 2px solid #ff4d4d; color: white; font-family: 'Orbitron', sans-serif; font-size: 18px; font-weight: bold; padding: 15px 40px; border-radius: 30px; cursor: pointer; transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 2px; box-shadow: 0 0 15px rgba(255, 77, 77, 0.4); } 
+
+        .btn-enter:hover { background-color: #ff4d4d; box-shadow: 0 0 30px rgba(255, 77, 77, 0.8); transform: scale(1.05); } 
+
+ 
+
+        /* ================= MAIN APP ================= */ 
+
+        #main-app { display: none; } 
+
+        header { background-color: rgba(21, 26, 35, 0.95); backdrop-filter: blur(10px); padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); position: sticky; top: 0; z-index: 100; } 
+
+        .logo { font-family: 'Orbitron', sans-serif; font-size: 24px; font-weight: 900; cursor: pointer; display: flex; align-items: center; gap: 10px; letter-spacing: 1px; } 
+
+        .logo i { color: var(--accent-blue); text-shadow: var(--glow-shadow); } 
+
+        .logo span { background: linear-gradient(to right, #00f2fe, #4facfe); -webkit-background-clip: text; color: transparent; } 
+
+         
+
+        /* Search Bar Styles */ 
+
+        .search-bar { display: flex; background: rgba(0,0,0,0.5); border-radius: 25px; padding: 8px 20px; width: 400px; border: 1px solid rgba(255,255,255,0.1); transition: 0.3s; } 
+
+        .search-bar:focus-within { border-color: var(--accent-blue); box-shadow: var(--glow-shadow); } 
+
+        .search-bar i { color: #8b949e; margin-top: 5px; margin-right: 10px; cursor: pointer; transition: 0.3s;} 
+
+        .search-bar i:hover { color: var(--accent-blue); } 
+
+        .search-bar input { background: transparent; border: none; color: white; width: 100%; outline: none; padding: 5px 10px; font-size: 15px; font-family: 'Kanit', sans-serif;} 
+
+         
+
+        .nav-icons { display: flex; gap: 25px; font-size: 22px; cursor: pointer; color: var(--text-muted); align-items: center;} 
+
+        .nav-icons i:hover { color: var(--accent-blue); transition: 0.3s; } 
+
+         
+
+        .cart-icon-wrapper { position: relative; cursor: pointer; } 
+
+        .cart-icon-wrapper:hover i { color: var(--accent-blue); } 
+
+        .cart-badge { position: absolute; top: -8px; right: -10px; background-color: #ef4444; color: white; font-size: 11px; font-weight: bold; width: 18px; height: 18px; border-radius: 50%; display: flex; justify-content: center; align-items: center; border: 2px solid var(--panel-bg); } 
+
+ 
+
+        .container { max-width: 1400px; margin: 0 auto; padding: 30px 20px; } 
+
+        .view-section { display: none; animation: fadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1); } 
+
+        .view-section.active { display: block; } 
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } } 
+
+ 
+
+        /* Hero Banner */ 
+
+        .hero-banner { position: relative; width: 100%; height: 450px; border-radius: 20px; margin-bottom: 40px; background: url('https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1091500/capsule_616x353.jpg') center/cover no-repeat; display: flex; align-items: flex-end; padding: 40px; box-sizing: border-box; box-shadow: 0 15px 40px rgba(0,0,0,0.6); overflow: hidden; } 
+
+        .hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to top, rgba(11, 14, 20, 1) 0%, rgba(11, 14, 20, 0.2) 60%, rgba(11, 14, 20, 0) 100%); } 
+
+        .hero-content { position: relative; z-index: 2; width: 100%; } 
+
+        .hero-badge { display: inline-block; background: var(--price-green); color: black; font-weight: bold; padding: 5px 15px; border-radius: 20px; margin-bottom: 10px; font-size: 14px;} 
+
+        .hero-title { font-size: 50px; font-weight: 900; margin: 0 0 10px 0; color: white; text-shadow: 2px 2px 10px rgba(0,0,0,0.8); } 
+
+        .hero-desc { font-size: 18px; color: #e5e7eb; max-width: 600px; margin-bottom: 20px; text-shadow: 1px 1px 5px rgba(0,0,0,0.8); } 
+
+        .hero-btn { background: linear-gradient(45deg, #00f2fe, #4facfe); border: none; padding: 12px 30px; font-size: 16px; font-weight: bold; font-family: 'Kanit', sans-serif; color: white; border-radius: 8px; cursor: pointer; transition: 0.3s; } 
+
+        .hero-btn:hover { box-shadow: var(--glow-shadow); transform: scale(1.05); } 
+
+ 
+
+        /* Categories */ 
+
+        .section-title { font-size: 24px; font-weight: bold; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; } 
+
+        .section-title i { color: var(--accent-purple); } 
+
+        .category-grid { display: flex; gap: 15px; margin-bottom: 40px; overflow-x: auto; padding-bottom: 15px; scrollbar-width: thin; } 
+
+        .category-grid::-webkit-scrollbar { height: 8px; } 
+
+        .category-grid::-webkit-scrollbar-thumb { background: #374151; border-radius: 10px; } 
+
+        .category-card { flex: 0 0 auto; width: 160px; padding: 25px 15px; border-radius: 15px; cursor: pointer; text-align: center; font-weight: bold; transition: 0.3s; position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); } 
+
+        .category-card i { font-size: 30px; margin-bottom: 10px; display: block; } 
+
+        .category-card:hover { transform: translateY(-8px); filter: brightness(1.2); } 
+
+         
+
+        .cat-action { background: linear-gradient(135deg, #ef4444, #991b1b); } 
+
+        .cat-adventure { background: linear-gradient(135deg, #f59e0b, #b45309); } 
+
+        .cat-rpg { background: linear-gradient(135deg, #ec4899, #be185d); } 
+
+        .cat-openworld { background: linear-gradient(135deg, #3b82f6, #1d4ed8); } 
+
+        .cat-sports { background: linear-gradient(135deg, #14b8a6, #0f766e); } 
+
+        .cat-sim { background: linear-gradient(135deg, #6366f1, #4338ca); } 
+
+        .cat-multi { background: linear-gradient(135deg, #8b5cf6, #5b21b6); } 
+
+        .cat-puzzle { background: linear-gradient(135deg, #10b981, #047857); } 
+
+ 
+
+        /* Game Grid */ 
+
+        .game-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 25px; margin-bottom: 50px;} 
+
+        .game-card { background-color: var(--card-bg); border-radius: 12px; overflow: hidden; cursor: pointer; transition: 0.3s; position: relative; border: 1px solid transparent; } 
+
+        .game-card:hover { transform: translateY(-8px); border-color: var(--accent-blue); box-shadow: 0 10px 25px rgba(0, 242, 254, 0.2); } 
+
+        .game-img { width: 100%; height: 130px; object-fit: cover; background: #2d3748; border-bottom: 2px solid rgba(255,255,255,0.05); } 
+
+        .game-info { padding: 15px; } 
+
+        .game-title { font-size: 16px; font-weight: bold; margin: 0 0 8px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } 
+
+        .game-rating { font-size: 13px; color: var(--star-gold); margin-bottom: 8px; display: flex; align-items: center; gap: 5px; } 
+
+        .game-platforms { font-size: 12px; color: var(--text-muted); margin-bottom: 12px; display: flex; gap: 8px; } 
+
+        .game-price { color: var(--price-green); font-weight: bold; font-size: 18px; display: flex; justify-content: space-between; align-items: center;} 
+
+        .game-price-old { text-decoration: line-through; color: var(--text-muted); font-size: 13px; font-weight: normal; } 
+
+         
+
+        .discount-badge { position: absolute; top: 10px; right: 10px; background: var(--accent-purple); color: white; font-size: 12px; padding: 4px 8px; border-radius: 6px; font-weight: bold; box-shadow: 0 2px 10px rgba(0,0,0,0.5);} 
+
+ 
+
+        /* Page 2 & 3 Specifics */ 
+
+        .tools-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; background: var(--card-bg); padding: 15px 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); } 
+
+        .date-picker { padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); background: var(--bg-color); color: white; color-scheme: dark; font-family: inherit; } 
+
+ 
+
+        .detail-header { display: flex; gap: 40px; background: var(--card-bg); padding: 40px; border-radius: 20px; margin-bottom: 30px; border: 1px solid rgba(255,255,255,0.05); } 
+
+        .detail-img { width: 400px; height: 230px; object-fit: cover; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); } 
+
+        .detail-info { flex: 1; position: relative;} 
+
+        .detail-title { font-size: 40px; margin: 0 0 10px 0; font-weight: 900; background: linear-gradient(to right, #fff, #aaa); -webkit-background-clip: text; color: transparent; } 
+
+        .detail-rating { font-size: 16px; color: var(--star-gold); margin-bottom: 15px; display: flex; align-items: center; gap: 5px; font-weight: bold;} 
+
+        .detail-desc { color: #d1d5db; line-height: 1.7; margin-bottom: 25px; font-size: 15px; } 
+
+        .specs-box { background: rgba(0,0,0,0.3); padding: 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); font-size: 14px; color: var(--text-muted); } 
+
+        .specs-box strong { color: white; font-size: 16px; display: block; margin-bottom: 10px;} 
+
+         
+
+        .detail-actions { margin-bottom: 20px; display: flex; gap: 15px; } 
+
+        .btn-add-cart { background: transparent; border: 2px solid var(--accent-blue); color: var(--accent-blue); padding: 10px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.3s; display: flex; align-items: center; gap: 8px; font-family: 'Kanit', sans-serif;} 
+
+        .btn-add-cart:hover { background: var(--accent-blue); color: black; box-shadow: var(--glow-shadow); } 
+
+ 
+
+        .price-table-wrapper { background: var(--card-bg); border-radius: 15px; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); } 
+
+        .price-table { width: 100%; border-collapse: collapse; } 
+
+        .price-table th, .price-table td { padding: 18px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.05); vertical-align: middle; } 
+
+        .price-table th { background: rgba(0,0,0,0.2); color: var(--text-muted); font-weight: normal; text-transform: uppercase; font-size: 13px; letter-spacing: 1px;} 
+
+        .price-table tr:hover td { background: rgba(255,255,255,0.02); } 
+
+        .store-logo { font-weight: bold; display: flex; align-items: center; gap: 12px; font-size: 16px;} 
+
+         
+
+        .btn-link { text-decoration: none; display: inline-block; } 
+
+        .btn-buy { color: white; padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-family: 'Kanit', sans-serif; transition: 0.3s; display: flex; align-items: center; gap: 8px; } 
+
+        .btn-buy:hover { filter: brightness(1.2); transform: scale(1.05); } 
+
+ 
+
+        .back-btn { margin-bottom: 25px; cursor: pointer; color: var(--text-muted); display: inline-flex; align-items: center; gap: 8px; font-size: 16px; transition: 0.3s; } 
+
+        .back-btn:hover { color: var(--accent-blue); } 
+
+ 
+
+        /* ================= CART PAGE ================= */ 
+
+        .cart-container { background: var(--card-bg); border-radius: 15px; padding: 30px; border: 1px solid rgba(255,255,255,0.05); } 
+
+        .cart-item { display: flex; align-items: center; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,0.05); } 
+
+        .cart-item-info { display: flex; align-items: center; gap: 20px; flex: 1; } 
+
+        .cart-item-img { width: 120px; height: 65px; object-fit: cover; border-radius: 8px; } 
+
+        .cart-item-title { font-size: 18px; font-weight: bold; } 
+
+        .cart-item-price { font-size: 18px; font-weight: bold; color: var(--price-green); width: 150px; text-align: right; } 
+
+        .btn-remove { background: rgba(239, 68, 68, 0.2); color: #ef4444; border: 1px solid #ef4444; padding: 8px 15px; border-radius: 8px; cursor: pointer; transition: 0.3s; font-family: 'Kanit', sans-serif;} 
+
+        .btn-remove:hover { background: #ef4444; color: white; } 
+
+        .cart-summary { display: flex; justify-content: flex-end; align-items: center; margin-top: 30px; padding-top: 20px; gap: 30px; } 
+
+        .cart-total { font-size: 24px; font-weight: bold; display: flex; align-items: center; gap: 15px;} 
+
+        .btn-checkout { background: linear-gradient(45deg, #10b981, #059669); color: white; padding: 12px 30px; border: none; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer; font-family: 'Kanit', sans-serif; transition: 0.3s;} 
+
+        .btn-checkout:hover { transform: scale(1.05); box-shadow: 0 0 15px rgba(16, 185, 129, 0.5); } 
+
+ 
+
+    </style> 
+
+</head> 
+
+<body> 
+
+ 
+
+    <div id="landing-page"> 
+
+        <div class="landing-content"> 
+
+            <div class="landing-sub">WELCOME TO</div> 
+
+            <h1 class="landing-title">GamePlay<br>Market</h1> 
+
+            <button class="btn-enter" onclick="enterStore()">CHOOSE GAME TYPE</button> 
+
+        </div> 
+
+    </div> 
+
+ 
+
+    <div id="main-app"> 
+
+        <header> 
+
+            <div class="logo" onclick="showPage('home-page')"> 
+
+                <i class="fa-solid fa-gamepad"></i> <span>GAMEPLAY MARKET</span> 
+
+            </div> 
+
+             
+
+            <div class="search-bar"> 
+
+                <i class="fa-solid fa-search" onclick="executeSearch(document.getElementById('search-input').value)" title="ค้นหาเลย"></i> 
+
+                <input type="text" id="search-input" placeholder="พิมพ์ชื่อเกมเพื่อค้นหา แล้วกด Enter..." onkeypress="if(event.key === 'Enter') executeSearch(this.value)"> 
+
+            </div> 
+
+ 
+
+            <div class="nav-icons"> 
+
+                <i class="fa-solid fa-bell"></i> 
+
+                <div class="cart-icon-wrapper" onclick="openCart()"> 
+
+                    <i class="fa-solid fa-shopping-cart"></i> 
+
+                    <span class="cart-badge" id="cart-badge-count">0</span> 
+
+                </div> 
+
+                <i class="fa-solid fa-user-circle"></i> 
+
+            </div> 
+
+        </header> 
+
+ 
+
+        <div class="container"> 
+
+            <div id="home-page" class="view-section active"> 
+
+                <div class="hero-banner"> 
+
+                    <div class="hero-overlay"></div> 
+
+                    <div class="hero-content"> 
+
+                        <span class="hero-badge">🔥 แนะนำสัปดาห์นี้</span> 
+
+                        <h1 class="hero-title">Cyberpunk 2077: Phantom Liberty</h1> 
+
+                        <p class="hero-desc">ดำดิ่งสู่โลกอนาคตสุดล้ำใน Night City สัมผัสประสบการณ์ RPG ที่ดีที่สุดพร้อมเนื้อเรื่องเสริมใหม่ล่าสุดในราคาพิเศษ</p> 
+
+                        <button class="hero-btn" onclick="loadGameDetail('Cyberpunk 2077', '฿990', 'PC, PS, Xbox', 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1091500/header.jpg')"><i class="fa-solid fa-magnifying-glass"></i> ดูรายละเอียดเกม</button> 
+
+                    </div> 
+
+                </div> 
+
+ 
+
+                <div class="section-title"><i class="fa-solid fa-layer-group"></i> เลือกดูตามหมวดหมู่</div> 
+
+                <div class="category-grid"> 
+
+                    <div class="category-card cat-action" onclick="loadCategory('ACTION')"><i class="fa-solid fa-crosshairs"></i>ACTION<br><small style="font-weight:normal;">10 เกม</small></div> 
+
+                    <div class="category-card cat-adventure" onclick="loadCategory('ADVENTURE')"><i class="fa-solid fa-map-location-dot"></i>ADVENTURE<br><small style="font-weight:normal;">10 เกม</small></div> 
+
+                    <div class="category-card cat-rpg" onclick="loadCategory('RPG')"><i class="fa-solid fa-dragon"></i>RPG<br><small style="font-weight:normal;">10 เกม</small></div> 
+
+                    <div class="category-card cat-openworld" onclick="loadCategory('OPEN WORLD')"><i class="fa-solid fa-earth-americas"></i>OPEN WORLD<br><small style="font-weight:normal;">10 เกม</small></div> 
+
+                    <div class="category-card cat-sports" onclick="loadCategory('SPORTS')"><i class="fa-solid fa-futbol"></i>SPORTS<br><small style="font-weight:normal;">10 เกม</small></div> 
+
+                    <div class="category-card cat-sim" onclick="loadCategory('SIMULATION')"><i class="fa-solid fa-city"></i>SIMULATION<br><small style="font-weight:normal;">10 เกม</small></div> 
+
+                    <div class="category-card cat-multi" onclick="loadCategory('MULTIPLAYER')"><i class="fa-solid fa-users"></i>MULTIPLAYER<br><small style="font-weight:normal;">10 เกม</small></div> 
+
+                    <div class="category-card cat-puzzle" onclick="loadCategory('PUZZLE')"><i class="fa-solid fa-puzzle-piece"></i>PUZZLE<br><small style="font-weight:normal;">10 เกม</small></div> 
+
+                </div> 
+
+ 
+
+                <div class="section-title"><i class="fa-solid fa-fire"></i> เกมยอดฮิต / มาใหม่</div> 
+
+                <div class="game-grid" id="home-featured-grid"></div> 
+
+            </div> 
+
+ 
+
+            <div id="category-page" class="view-section"> 
+
+                <div class="back-btn" onclick="showPage('home-page')"><i class="fa-solid fa-arrow-left"></i> กลับหน้าแรก</div> 
+
+                <div class="tools-bar"> 
+
+                    <h2 id="cat-title" style="margin: 0; color: white;">ผลการค้นหา: </h2> 
+
+                    <div> 
+
+                        <span style="margin-right: 15px; font-size: 14px; color: var(--text-muted);"><i class="fa-solid fa-calendar-days"></i> เช็คราคาย้อนหลัง/ล่วงหน้า:</span> 
+
+                        <input type="date" class="date-picker"> 
+
+                    </div> 
+
+                </div> 
+
+                <div class="game-grid" id="category-grid"></div> 
+
+            </div> 
+
+ 
+
+            <div id="detail-page" class="view-section"> 
+
+                <div class="back-btn" onclick="showPage('home-page')"><i class="fa-solid fa-arrow-left"></i> กลับไปหน้าร้านค้า</div> 
+
+                 
+
+                <div class="detail-header"> 
+
+                    <img src="" alt="Game Cover" class="detail-img" id="det-img"> 
+
+                    <div class="detail-info"> 
+
+                        <h1 class="detail-title" id="det-title">Game Title</h1> 
+
+                        <div class="detail-rating" id="det-rating"></div> 
+
+                        <div style="margin-bottom: 20px;" id="det-platforms-icons"></div> 
+
+                        <div class="detail-actions" id="det-action-box"></div> 
+
+                        <p class="detail-desc" id="det-desc">คำอธิบายเกม...</p> 
+
+                        <div class="specs-box"> 
+
+                            <strong><i class="fa-solid fa-desktop"></i> ความต้องการของระบบ (สเปคขั้นต่ำ)</strong> 
+
+                            OS: Windows 10 64-bit <br> CPU: Intel Core i5-8400 / AMD Ryzen 5 1600 <br> RAM: 8 GB <br> GPU: NVIDIA GTX 1060 6GB / AMD RX 580 8GB 
+
+                        </div> 
+
+                    </div> 
+
+                </div> 
+
+ 
+
+                <div class="section-title"><i class="fa-solid fa-scale-balanced"></i> เปรียบเทียบราคาและเลือกร้านค้า (คลิกเพื่อไปยังแพลตฟอร์ม)</div> 
+
+                <div class="price-table-wrapper"> 
+
+                    <table class="price-table"> 
+
+                        <thead> 
+
+                            <tr> 
+
+                                <th>ร้านค้าที่จัดจำหน่าย</th> 
+
+                                <th>ราคาปัจจุบัน</th> 
+
+                                <th>สถานะ / ส่วนลด</th> 
+
+                                <th>ไปยังแพลตฟอร์ม</th> 
+
+                            </tr> 
+
+                        </thead> 
+
+                        <tbody id="price-table-body"></tbody> 
+
+                    </table> 
+
+                </div> 
+
+            </div> 
+
+ 
+
+            <div id="cart-page" class="view-section"> 
+
+                <div class="back-btn" onclick="showPage('home-page')"><i class="fa-solid fa-arrow-left"></i> เลือกซื้อเกมต่อ</div> 
+
+                <div class="section-title"><i class="fa-solid fa-shopping-cart"></i> ตะกร้าสินค้าของคุณ</div> 
+
+                 
+
+                <div class="cart-container"> 
+
+                    <div id="cart-items-wrapper"></div> 
+
+                    <div class="cart-summary"> 
+
+                        <div class="cart-total">ยอดรวมสุทธิ: <span id="cart-total-price" style="color:var(--price-green);">฿0</span></div> 
+
+                        <button class="btn-checkout" onclick="checkout()"><i class="fa-solid fa-credit-card"></i> ดำเนินการชำระเงิน</button> 
+
+                    </div> 
+
+                </div> 
+
+            </div> 
+
+ 
+
+        </div> 
+
+    </div> 
+
+ 
+
+    <script> 
+
+        // --- CART SYSTEM --- 
+
+        let cartItems = []; 
+
+ 
+
+        function updateCartBadge() { 
+
+            document.getElementById('cart-badge-count').innerText = cartItems.length; 
+
+            if(cartItems.length > 0) { 
+
+                document.getElementById('cart-badge-count').style.transform = "scale(1.2)"; 
+
+                setTimeout(() => document.getElementById('cart-badge-count').style.transform = "scale(1)", 200); 
+
+            } 
+
+        } 
+
+ 
+
+        function addToCart(name, price, img) { 
+
+            const exists = cartItems.find(item => item.name === name); 
+
+            if(exists) { alert(`คุณมีเกม ${name} ในตะกร้าแล้ว!`); return; } 
+
+            cartItems.push({ name, price, img }); 
+
+            updateCartBadge(); 
+
+            alert(`เพิ่ม ${name} ลงในตะกร้าเรียบร้อยแล้ว!`); 
+
+        } 
+
+ 
+
+        function removeFromCart(index) { 
+
+            cartItems.splice(index, 1); 
+
+            updateCartBadge(); 
+
+            renderCartPage();  
+
+        } 
+
+ 
+
+        function openCart() { 
+
+            renderCartPage(); 
+
+            showPage('cart-page'); 
+
+        } 
+
+ 
+
+        function checkout() { 
+
+            if(cartItems.length === 0) { 
+
+                alert("ตะกร้าสินค้าของคุณยังว่างเปล่า กรุณาเลือกเกมก่อนชำระเงิน!"); 
+
+                return; 
+
+            } 
+
+            alert("กำลังจำลองการชำระเงิน...\n\nชำระเงินเสร็จสมบูรณ์! ขอบคุณที่อุดหนุน GamePlay Market ครับ 🎉"); 
+
+            cartItems = []; 
+
+            updateCartBadge(); 
+
+            renderCartPage(); 
+
+            showPage('home-page'); 
+
+        } 
+
+ 
+
+        function renderCartPage() { 
+
+            const wrapper = document.getElementById('cart-items-wrapper'); 
+
+            const totalEl = document.getElementById('cart-total-price'); 
+
+             
+
+            if(cartItems.length === 0) { 
+
+                wrapper.innerHTML = '<div style="text-align:center; padding: 40px; color: var(--text-muted);"><i class="fa-solid fa-box-open" style="font-size: 50px; margin-bottom: 20px;"></i><br>ตะกร้าของคุณยังว่างเปล่า</div>'; 
+
+                totalEl.innerText = '฿0'; 
+
+                return; 
+
+            } 
+
+ 
+
+            let html = ''; 
+
+            let total = 0; 
+
+            cartItems.forEach((item, index) => { 
+
+                const numPrice = item.price === "Free" ? 0 : (parseInt(item.price.replace(/[^0-9]/g, '')) || 0); 
+
+                total += numPrice; 
+
+                html += ` 
+
+                    <div class="cart-item"> 
+
+                        <div class="cart-item-info"> 
+
+                            <img src="${item.img}" class="cart-item-img" alt="${item.name}"> 
+
+                            <div class="cart-item-title">${item.name}</div> 
+
+                        </div> 
+
+                        <div class="cart-item-price">${item.price === 'Free' ? 'เปิดให้เล่นฟรี' : '฿' + numPrice.toLocaleString()}</div> 
+
+                        <button class="btn-remove" onclick="removeFromCart(${index})"><i class="fa-solid fa-trash"></i> ลบ</button> 
+
+                    </div> 
+
+                `; 
+
+            }); 
+
+ 
+
+            wrapper.innerHTML = html; 
+
+            totalEl.innerText = total === 0 ? 'ฟรีทั้งหมด' : '฿' + total.toLocaleString(); 
+
+        } 
+
+ 
+
+        // --- RATING HELPER --- 
+
+        function getRating(name) { 
+
+            const base = 4.0; 
+
+            const decimal = (name.length % 10) / 10; 
+
+            const finalRating = base + decimal + (name.includes('Spider') || name.includes('Cyberpunk') || name.includes('Elden') ? 0.5 : 0); 
+
+            return Math.min(finalRating, 5.0).toFixed(1); 
+
+        } 
+
+ 
+
+        function generateStars(rating) { 
+
+            let starsHtml = ""; 
+
+            let rounded = Math.round(rating); 
+
+            for(let i=1; i<=5; i++) { 
+
+                if(i <= rounded) starsHtml += '<i class="fa-solid fa-star"></i>'; 
+
+                else starsHtml += '<i class="fa-regular fa-star"></i>'; 
+
+            } 
+
+            return starsHtml; 
+
+        } 
+
+ 
+
+        // --- DATABASE --- 
+
+        function getImg(name) { return `https://placehold.co/600x280/1e2430/00f2fe?text=${encodeURIComponent(name)}`; } 
+
+ 
+
+        const gamesDB = { 
+
+            "ACTION": [ 
+
+                { name: "Call of Duty: Modern Warfare", price: "฿1,990", discount: "-20%", platforms: "PC, PS, Xbox", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1938090/header.jpg" }, 
+
+                { name: "DOOM Eternal", price: "฿890", discount: "-50%", platforms: "PC, PS, Switch", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/782330/header.jpg" }, 
+
+                { name: "Devil May Cry 5", price: "฿650", discount: "-40%", platforms: "PC, PS, Xbox", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/601150/header.jpg" }, 
+
+                { name: "Ghostrunner", price: "฿450", discount: "-60%", platforms: "PC, PS", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1139900/header.jpg" }, 
+
+                { name: "Max Payne 3", price: "฿350", discount: "-70%", platforms: "PC", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/204100/header.jpg" }, 
+
+                { name: "Hades", price: "฿320", discount: "-50%", platforms: "PC, PS, Switch", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1145360/header.jpg" }, 
+
+                { name: "Sekiro: Shadows Die Twice", price: "฿890", discount: "-40%", platforms: "PC, PS, Xbox", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/814380/header.jpg" }, 
+
+                { name: "Bayonetta", price: "฿350", discount: "-30%", platforms: "PC, PS", img: getImg("Bayonetta") }, 
+
+                { name: "NieR:Automata", price: "฿1,390", discount: "-50%", platforms: "PC, PS", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/524220/header.jpg" }, 
+
+                { name: "Sifu", price: "฿650", discount: "-40%", platforms: "PC, PS", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2138710/header.jpg" } 
+
+            ], 
+
+            "ADVENTURE": [ 
+
+                { name: "Grand Theft Auto V", price: "฿499", discount: "-50%", platforms: "PC, PS, Xbox", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/271590/header.jpg" }, 
+
+                { name: "Monster Hunter Wilds", price: "฿2,190", discount: "NEW", platforms: "PC, PS", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2246340/header.jpg" }, 
+
+                { name: "Stellar Blade", price: "฿2,290", discount: "NEW", platforms: "PS", img: getImg("Stellar Blade") }, 
+
+                { name: "Cyberpunk 2077", price: "฿990", discount: "-45%", platforms: "PC, PS, Xbox", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1091500/header.jpg" }, 
+
+                { name: "God of War", price: "฿1,290", discount: "-20%", platforms: "PC, PS", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1593500/header.jpg" }, 
+
+                { name: "Uncharted 4: A Thief's End", price: "฿1,490", discount: "-30%", platforms: "PC, PS", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1659420/header.jpg" }, 
+
+                { name: "Tomb Raider", price: "฿190", discount: "-80%", platforms: "PC, PS, Xbox", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/203160/header.jpg" }, 
+
+                { name: "The Last of Us Part I", price: "฿1,890", discount: "-20%", platforms: "PC, PS", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1888930/header.jpg" }, 
+
+                { name: "Horizon Zero Dawn", price: "฿790", discount: "-60%", platforms: "PC, PS", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1151640/header.jpg" }, 
+
+                { name: "Control", price: "฿450", discount: "-70%", platforms: "PC, PS, Xbox", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/870780/header.jpg" } 
+
+            ], 
+
+            "RPG": [ 
+
+                { name: "The Witcher 3: Wild Hunt", price: "฿250", discount: "-80%", platforms: "PC, PS, Xbox", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/292030/header.jpg" }, 
+
+                { name: "Persona 5 Royal", price: "฿1,490", discount: "-30%", platforms: "PC, PS, Xbox", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1687950/header.jpg" }, 
+
+                { name: "Final Fantasy VII Remake", price: "฿1,990", discount: "-15%", platforms: "PC, PS", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1462040/header.jpg" }, 
+
+                { name: "Elden Ring", price: "฿1,790", discount: "-10%", platforms: "PC, PS, Xbox", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg" }, 
+
+                { name: "Baldur's Gate 3", price: "฿1,899", discount: "HOT", platforms: "PC, PS", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1086940/header.jpg" }, 
+
+                { name: "Skyrim Special Edition", price: "฿350", discount: "-75%", platforms: "PC, PS, Xbox", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/489830/header.jpg" }, 
+
+                { name: "Fallout 4", price: "฿290", discount: "-60%", platforms: "PC, PS, Xbox", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/377160/header.jpg" }, 
+
+                { name: "Mass Effect Legendary Edition", price: "฿1,690", discount: "-50%", platforms: "PC, PS, Xbox", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1328670/header.jpg" }, 
+
+                { name: "Dragon's Dogma 2", price: "฿2,390", discount: "NEW", platforms: "PC, PS, Xbox", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2054970/header.jpg" }, 
+
+                { name: "Diablo IV", price: "฿2,490", discount: "-", platforms: "PC, PS, Xbox", img: getImg("Diablo IV") } 
+
+            ], 
+
+            "OPEN WORLD": [ 
+
+                { name: "Death Stranding", price: "฿1,290", discount: "-30%", platforms: "PC, PS", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1850570/header.jpg" }, 
+
+                { name: "Red Dead Redemption 2", price: "฿1,599", discount: "-40%", platforms: "PC, PS, Xbox", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg" }, 
+
+                { name: "Resident Evil Village", price: "฿790", discount: "-50%", platforms: "PC, PS, Xbox", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1196590/header.jpg" }, 
+
+                { name: "Dark Souls III", price: "฿590", discount: "-65%", platforms: "PC, PS, Xbox", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/374320/header.jpg" }, 
+
+                { name: "Tekken 8", price: "฿1,890", discount: "-10%", platforms: "PC, PS, Xbox", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1778820/header.jpg" }, 
+
+                { name: "Ghost of Tsushima", price: "฿1,990", discount: "-", platforms: "PC, PS", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2215430/header.jpg" }, 
+
+                { name: "Assassin's Creed Valhalla", price: "฿490", discount: "-75%", platforms: "PC, PS, Xbox", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2208920/header.jpg" }, 
+
+                { name: "Marvel's Spider-Man Remastered", price: "฿1,290", discount: "-30%", platforms: "PC, PS", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1817070/header.jpg" }, 
+
+                { name: "Far Cry 6", price: "฿590", discount: "-60%", platforms: "PC, PS, Xbox", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2369390/header.jpg" }, 
+
+                { name: "The Legend of Zelda: Tears of the Kingdom", price: "฿2,190", discount: "-", platforms: "Switch", img: getImg("Zelda: TOTK") } 
+
+            ], 
+
+            "SPORTS": [ 
+
+                { name: "EA SPORTS FC 24", price: "฿1,899", discount: "-25%", platforms: "PC, PS, Xbox", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2195250/header.jpg" }, 
+
+                { name: "NBA 2K24", price: "฿1,990", discount: "-20%", platforms: "PC, PS, Xbox", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2338770/header.jpg" }, 
+
+                { name: "Forza Horizon 5", price: "฿1,899", discount: "-15%", platforms: "PC, Xbox", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1551360/header.jpg" }, 
+
+                { name: "F1 23", price: "฿1,490", discount: "-40%", platforms: "PC, PS, Xbox", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2108330/header.jpg" }, 
+
+                { name: "WWE 2K24", price: "฿1,990", discount: "NEW", platforms: "PC, PS, Xbox", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2315690/header.jpg" }, 
+
+                { name: "Madden NFL 24", price: "฿1,899", discount: "-30%", platforms: "PC, PS, Xbox", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2140330/header.jpg" }, 
+
+                { name: "NHL 24", price: "฿1,899", discount: "-25%", platforms: "PS, Xbox", img: getImg("NHL 24") }, 
+
+                { name: "PGA TOUR 2K23", price: "฿590", discount: "-65%", platforms: "PC, PS, Xbox", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1350650/header.jpg" }, 
+
+                { name: "eFootball 2024", price: "Free", discount: "-", platforms: "PC, PS, Xbox", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1665460/header.jpg" }, 
+
+                { name: "Rocket League", price: "Free", discount: "-", platforms: "PC, PS, Xbox", img: getImg("Rocket League") } 
+
+            ], 
+
+            "SIMULATION": [ 
+
+                { name: "The Sims 4", price: "Free", discount: "-", platforms: "PC, PS, Xbox", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1222670/header.jpg" }, 
+
+                { name: "Cities: Skylines II", price: "฿1,599", discount: "HOT", platforms: "PC", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/949230/header.jpg" }, 
+
+                { name: "Microsoft Flight Simulator", price: "฿2,099", discount: "-10%", platforms: "PC, Xbox", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1250410/header.jpg" }, 
+
+                { name: "Stardew Valley", price: "฿315", discount: "-", platforms: "PC, PS, Switch", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/413150/header.jpg" }, 
+
+                { name: "Planet Zoo", price: "฿975", discount: "-30%", platforms: "PC", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/703080/header.jpg" }, 
+
+                { name: "Euro Truck Simulator 2", price: "฿450", discount: "-70%", platforms: "PC", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/227300/header.jpg" }, 
+
+                { name: "Farming Simulator 22", price: "฿890", discount: "-20%", platforms: "PC, PS, Xbox", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1248130/header.jpg" }, 
+
+                { name: "Animal Crossing: New Horizons", price: "฿1,890", discount: "-", platforms: "Switch", img: getImg("Animal Crossing") }, 
+
+                { name: "House Flipper", price: "฿315", discount: "-50%", platforms: "PC, PS, Xbox", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/613100/header.jpg" }, 
+
+                { name: "Kerbal Space Program", price: "฿250", discount: "-75%", platforms: "PC, PS, Xbox", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/220200/header.jpg" } 
+
+            ], 
+
+            "MULTIPLAYER": [ 
+
+                { name: "Just Cause 4", price: "฿250", discount: "-80%", platforms: "PC, PS", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/517630/header.jpg" }, 
+
+                { name: "Warframe", price: "Free", discount: "-", platforms: "PC, PS, Xbox", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/230410/header.jpg" }, 
+
+                { name: "Valorant", price: "Free", discount: "HOT", platforms: "PC", img: getImg("Valorant") }, 
+
+                { name: "Nioh 2", price: "฿750", discount: "-45%", platforms: "PC, PS", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1325200/header.jpg" }, 
+
+                { name: "Counter-Strike 2", price: "Free", discount: "-", platforms: "PC", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/730/header.jpg" }, 
+
+                { name: "Apex Legends", price: "Free", discount: "-", platforms: "PC, PS, Xbox", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1172470/header.jpg" }, 
+
+                { name: "Dota 2", price: "Free", discount: "-", platforms: "PC", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/570/header.jpg" }, 
+
+                { name: "PUBG: BATTLEGROUNDS", price: "Free", discount: "-", platforms: "PC, PS, Xbox", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/578080/header.jpg" }, 
+
+                { name: "Overwatch 2", price: "Free", discount: "-", platforms: "PC, PS, Xbox", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2356940/header.jpg" }, 
+
+                { name: "Dead by Daylight", price: "฿369", discount: "-50%", platforms: "PC, PS, Xbox", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/381210/header.jpg" } 
+
+            ], 
+
+            "PUZZLE": [ 
+
+                { name: "Genshin Impact", price: "Free", discount: "-", platforms: "PC, PS, Mobile", img: getImg("Genshin Impact") }, 
+
+                { name: "Wuthering Waves", price: "Free", discount: "-", platforms: "PC, Mobile", img: getImg("Wuthering Waves") }, 
+
+                { name: "Marvel's Spider-Man: Miles Morales", price: "฿1,090", discount: "-25%", platforms: "PC, PS", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1817190/header.jpg" }, 
+
+                { name: "Portal 2", price: "฿190", discount: "-50%", platforms: "PC", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/620/header.jpg" }, 
+
+                { name: "Tetris Effect: Connected", price: "฿450", discount: "-50%", platforms: "PC, PS, Switch", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1000360/header.jpg" }, 
+
+                { name: "The Witness", price: "฿250", discount: "-70%", platforms: "PC, PS", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/210970/header.jpg" }, 
+
+                { name: "Baba Is You", price: "฿289", discount: "-", platforms: "PC, Switch", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/736260/header.jpg" }, 
+
+                { name: "It Takes Two", price: "฿1,299", discount: "-40%", platforms: "PC, PS, Xbox", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1426210/header.jpg" }, 
+
+                { name: "Limbo", price: "฿150", discount: "-60%", platforms: "PC, PS, Xbox", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/48000/header.jpg" }, 
+
+                { name: "Inside", price: "฿250", discount: "-50%", platforms: "PC, PS, Xbox", img: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/204360/header.jpg" } 
+
+            ] 
+
+        }; 
+
+ 
+
+        // --- CORE FUNCTIONS --- 
+
+        function enterStore() { 
+
+            document.getElementById('landing-page').style.opacity = '0'; 
+
+            setTimeout(() => { 
+
+                document.getElementById('landing-page').style.display = 'none'; 
+
+                document.getElementById('main-app').style.display = 'block'; 
+
+                initHome();  
+
+            }, 500); 
+
+        } 
+
+ 
+
+        function showPage(pageId) { 
+
+            document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active')); 
+
+            document.getElementById(pageId).classList.add('active'); 
+
+            window.scrollTo({ top: 0, behavior: 'smooth' }); 
+
+        } 
+
+ 
+
+        function createGameCard(game) { 
+
+            let platformIcons = ""; 
+
+            if(game.platforms.includes("PC")) platformIcons += '<i class="fa-brands fa-windows"></i> '; 
+
+            if(game.platforms.includes("PS")) platformIcons += '<i class="fa-brands fa-playstation"></i> '; 
+
+            if(game.platforms.includes("Xbox")) platformIcons += '<i class="fa-brands fa-xbox"></i> '; 
+
+            if(game.platforms.includes("Switch")) platformIcons += '<i class="fa-solid fa-gamepad"></i> '; 
+
+             
+
+            const ratingNum = getRating(game.name); 
+
+ 
+
+            return ` 
+
+                <div class="game-card" onclick="loadGameDetail('${game.name}', '${game.price}', '${game.platforms}', '${game.img}')"> 
+
+                    ${game.discount !== '-' ? `<div class="discount-badge">${game.discount}</div>` : ''} 
+
+                    <img src="${game.img}" class="game-img" alt="${game.name}"> 
+
+                    <div class="game-info"> 
+
+                        <div class="game-title">${game.name}</div> 
+
+                        <div class="game-rating">${generateStars(ratingNum)} ${ratingNum}/5.0</div> 
+
+                        <div class="game-platforms">${platformIcons} <span style="margin-left:5px;">${game.platforms}</span></div> 
+
+                        <div class="game-price"> 
+
+                            <span>${game.price}</span> 
+
+                            ${game.discount !== '-' && game.discount !== 'NEW' && game.price !== 'Free' && game.discount !== 'HOT' ? `<span class="game-price-old">฿${parseInt(game.price.replace(/[^0-9]/g, '')) + 500}</span>` : ''} 
+
+                        </div> 
+
+                    </div> 
+
+                </div> 
+
+            `; 
+
+        } 
+
+ 
+
+        function initHome() { 
+
+            const featured = document.getElementById('home-featured-grid'); 
+
+            featured.innerHTML = ''; 
+
+            featured.innerHTML += createGameCard(gamesDB["ADVENTURE"][1]);  
+
+            featured.innerHTML += createGameCard(gamesDB["RPG"][4]);  
+
+            featured.innerHTML += createGameCard(gamesDB["SPORTS"][0]);  
+
+            featured.innerHTML += createGameCard(gamesDB["OPEN WORLD"][5]);  
+
+            featured.innerHTML += createGameCard(gamesDB["MULTIPLAYER"][4]);  
+
+        } 
+
+ 
+
+        function loadCategory(catName) { 
+
+            document.getElementById('cat-title').innerHTML = `ผลการค้นหาหมวด: <span style="color:var(--accent-blue)">${catName}</span>`; 
+
+            const grid = document.getElementById('category-grid'); 
+
+            grid.innerHTML = ''; 
+
+            gamesDB[catName].forEach(game => grid.innerHTML += createGameCard(game)); 
+
+            showPage('category-page'); 
+
+        } 
+
+ 
+
+        // --- SEARCH FUNCTION --- 
+
+        function executeSearch(query) { 
+
+            query = query.toLowerCase().trim(); 
+
+            if (!query) return; 
+
+             
+
+            let allGames = []; 
+
+            for (let cat in gamesDB) { 
+
+                allGames = allGames.concat(gamesDB[cat]); 
+
+            } 
+
+             
+
+            let uniqueGames = []; 
+
+            let seenNames = new Set(); 
+
+            for (let game of allGames) { 
+
+                if (!seenNames.has(game.name)) { 
+
+                    seenNames.add(game.name); 
+
+                    uniqueGames.push(game); 
+
+                } 
+
+            } 
+
+             
+
+            let results = uniqueGames.filter(game => game.name.toLowerCase().includes(query)); 
+
+             
+
+            document.getElementById('cat-title').innerHTML = `ผลการค้นหา: <span style="color:var(--accent-blue)">"${query}"</span> <small style="font-size:14px; color:var(--text-muted); font-weight:normal;">(พบ ${results.length} เกม)</small>`; 
+
+            const grid = document.getElementById('category-grid'); 
+
+            grid.innerHTML = ''; 
+
+             
+
+            if (results.length === 0) { 
+
+                grid.innerHTML = ` 
+
+                    <div style="grid-column: 1 / -1; text-align:center; padding: 60px 0; color: var(--text-muted);"> 
+
+                        <i class="fa-solid fa-ghost" style="font-size:50px; margin-bottom:15px; color:#4b5563;"></i> 
+
+                        <h3 style="margin:0 0 10px 0; color:white;">ไม่พบเกมที่คุณค้นหา</h3> 
+
+                        <p style="margin:0;">ลองใช้คำค้นหาอื่นดูนะครับ เช่น action, rpg หรือพิมพ์ชื่อเกมสั้นๆ</p> 
+
+                    </div>`; 
+
+            } else { 
+
+                results.forEach(game => grid.innerHTML += createGameCard(game)); 
+
+            } 
+
+             
+
+            showPage('category-page'); 
+
+        } 
+
+ 
+
+        function loadGameDetail(name, price, platforms, imgUrl) { 
+
+            document.getElementById('det-title').innerText = name; 
+
+            document.getElementById('det-img').src = imgUrl; 
+
+             
+
+            const rNum = getRating(name); 
+
+            document.getElementById('det-rating').innerHTML = `${generateStars(rNum)} <span>${rNum}/5.0 จากรีวิวผู้เล่น</span>`; 
+
+ 
+
+            let platformIconsHTML = ""; 
+
+            if(platforms.includes("PC")) platformIconsHTML += '<span style="background: rgba(255,255,255,0.1); padding: 8px 15px; border-radius: 8px; font-size: 14px; margin-right: 10px;"><i class="fa-brands fa-windows"></i> PC</span>'; 
+
+            if(platforms.includes("PS")) platformIconsHTML += '<span style="background: rgba(255,255,255,0.1); padding: 8px 15px; border-radius: 8px; font-size: 14px; margin-right: 10px;"><i class="fa-brands fa-playstation" style="color:#00f2fe;"></i> PlayStation</span>'; 
+
+            if(platforms.includes("Xbox")) platformIconsHTML += '<span style="background: rgba(255,255,255,0.1); padding: 8px 15px; border-radius: 8px; font-size: 14px; margin-right: 10px;"><i class="fa-brands fa-xbox" style="color:#10b981;"></i> Xbox</span>'; 
+
+            document.getElementById('det-platforms-icons').innerHTML = platformIconsHTML; 
+
+ 
+
+            document.getElementById('det-action-box').innerHTML = ` 
+
+                <button class="btn-add-cart" onclick="addToCart('${name}', '${price}', '${imgUrl}')"> 
+
+                    <i class="fa-solid fa-cart-plus"></i> เก็บลงตะกร้าเพื่อตัดสินใจทีหลัง 
+
+                </button> 
+
+            `; 
+
+ 
+
+            document.getElementById('det-desc').innerText = `เกมคุณภาพระดับ ${rNum} ดาว! สัมผัสประสบการณ์การเล่นเกมระดับพรีเมียมไปกับ ${name} ด้วยกราฟิกที่สมจริงและระบบเกมเพลย์สุดมันส์ เกมนี้รองรับบน ${platforms} สั่งซื้อวันนี้เพื่อรับข้อเสนอพิเศษที่สุดจากทางเรา!`; 
+
+             
+
+            const encodedName = encodeURIComponent(name); 
+
+             
+
+            let steamLink = `https://store.steampowered.com/search/?term=${encodedName}`; 
+
+            const steamAppIdMatch = imgUrl.match(/steam\/apps\/(\d+)/); 
+
+            if(steamAppIdMatch) { 
+
+                steamLink = `https://store.steampowered.com/app/${steamAppIdMatch[1]}/`; 
+
+            } 
+
+             
+
+            const psLink = `https://store.playstation.com/search/${encodedName}`; 
+
+            const xboxLink = `https://www.xbox.com/th-TH/Search?q=${encodedName}`; 
+
+            const epicLink = `https://store.epicgames.com/en-US/browse?q=${encodedName}`; 
+
+ 
+
+            const numPrice = parseInt(price.replace(/[^0-9]/g, '')) || 0; 
+
+            const table = document.getElementById('price-table-body'); 
+
+             
+
+            if(price === "Free") { 
+
+                table.innerHTML = ` 
+
+                    <tr><td><span class="store-logo"><i class="fa-brands fa-steam" style="font-size: 24px;"></i> Steam</span></td><td style="color:var(--price-green); font-weight:bold;">Free</td><td><span style="background:#374151; padding:3px 8px; border-radius:5px; font-size:12px;">เปิดให้เล่นฟรี</span></td><td><a href="${steamLink}" target="_blank" class="btn-link"><button class="btn-buy" style="background:#2a475e;"><i class="fa-brands fa-steam"></i> ไปที่หน้า Steam</button></a></td></tr> 
+
+                    <tr><td><span class="store-logo"><i class="fa-solid fa-gamepad" style="font-size: 24px;"></i> Epic Games</span></td><td style="color:var(--price-green); font-weight:bold;">Free</td><td>-</td><td><a href="${epicLink}" target="_blank" class="btn-link"><button class="btn-buy" style="background:#313131;"><i class="fa-solid fa-download"></i> ไปที่หน้า Epic</button></a></td></tr> 
+
+                `; 
+
+            } else { 
+
+                table.innerHTML = ` 
+
+                    <tr> 
+
+                        <td><span class="store-logo"><i class="fa-brands fa-steam" style="font-size: 24px;"></i> Steam (แนะนำ)</span></td> 
+
+                        <td style="color: var(--price-green); font-weight: bold; font-size: 18px;">฿${numPrice.toLocaleString()}</td> 
+
+                        <td><span style="background:var(--accent-purple); color:white; padding:3px 8px; border-radius:5px; font-size:12px;">ถูกที่สุด / โปรโมชั่น</span></td> 
+
+                        <td><a href="${steamLink}" target="_blank" class="btn-link"><button class="btn-buy" style="background: linear-gradient(45deg, #00f2fe, #4facfe);"><i class="fa-solid fa-square-arrow-up-right"></i> สั่งซื้อบน Steam</button></a></td> 
+
+                    </tr> 
+
+                    ${platforms.includes("PS") ? ` 
+
+                    <tr> 
+
+                        <td><span class="store-logo"><i class="fa-brands fa-playstation" style="color: #00439c; font-size: 24px;"></i> PlayStation Store</span></td> 
+
+                        <td style="font-weight: bold;">฿${(numPrice + 200).toLocaleString()}</td> 
+
+                        <td>-</td> 
+
+                        <td><a href="${psLink}" target="_blank" class="btn-link"><button class="btn-buy" style="background:#00439c;"><i class="fa-solid fa-square-arrow-up-right"></i> สั่งซื้อบน PS Store</button></a></td> 
+
+                    </tr>` : ''} 
+
+                    ${platforms.includes("Xbox") ? ` 
+
+                    <tr> 
+
+                        <td><span class="store-logo"><i class="fa-brands fa-xbox" style="color: #107C10; font-size: 24px;"></i> Xbox Store</span></td> 
+
+                        <td style="font-weight: bold;">฿${(numPrice + 150).toLocaleString()}</td> 
+
+                        <td>-</td> 
+
+                        <td><a href="${xboxLink}" target="_blank" class="btn-link"><button class="btn-buy" style="background:#107C10;"><i class="fa-solid fa-square-arrow-up-right"></i> สั่งซื้อบน Xbox Store</button></a></td> 
+
+                    </tr>` : ''} 
+
+                `; 
+
+            } 
+
+             
+
+            showPage('detail-page'); 
+
+        } 
+
+ 
+
+    </script> 
+
+</body> 
+
+</html> 
